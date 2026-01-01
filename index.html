@@ -2,123 +2,58 @@
 <html lang="ru" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>AirDrop Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="Быстрая P2P передача файлов. Без серверов, без ограничений.">
+    <title>WarpShare | P2P Передача файлов</title>
+    <link rel="manifest" href="/airdrop/assets/manifest-tp4LR3P2.json" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
-            fontFamily: {
-              sans: ['SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'Segoe UI', 'sans-serif'],
-              mono: ['SF Mono', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
-            },
             colors: {
-              bg: {
-                primary: 'var(--bg-primary)',
-                secondary: 'var(--bg-secondary)',
-                tertiary: 'var(--bg-tertiary)',
-              },
-              layer: {
-                1: 'var(--layer-1)',
-              },
-              text: {
-                primary: 'var(--text-primary)',
-                secondary: 'var(--text-secondary)',
-                tertiary: 'var(--text-tertiary)',
-              },
-              accent: {
-                blue: 'var(--accent-blue)',
-                green: 'var(--accent-green)',
-                red: 'var(--accent-red)',
-              },
-              separator: 'var(--separator)',
+              background: '#09090b', // zinc-950
+              surface: '#18181b',    // zinc-900
+              border: '#27272a',     // zinc-800
+              primary: '#fafafa',    // zinc-50
+              secondary: '#a1a1aa',  // zinc-400
+              accent: '#3b82f6',     // blue-500
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
             },
             animation: {
-              'enter': 'enter 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-              'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-            },
-            keyframes: {
-              enter: {
-                '0%': { opacity: '0', transform: 'scale(0.98)' },
-                '100%': { opacity: '1', transform: 'scale(1)' },
-              },
-              slideUp: {
-                '0%': { transform: 'translateY(100%)' },
-                '100%': { transform: 'translateY(0)' },
-              }
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             }
           },
         },
       }
     </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-      :root {
-        /* Light Mode */
-        --bg-primary: #F2F2F7;
-        --bg-secondary: #FFFFFF;
-        --bg-tertiary: #F5F5F9;
-        
-        --layer-1: rgba(255, 255, 255, 0.9);
-
-        --text-primary: #000000;
-        --text-secondary: #8A8A8E;
-        --text-tertiary: #C7C7CC;
-
-        --accent-blue: #007AFF;
-        --accent-green: #34C759;
-        --accent-red: #FF3B30;
-
-        --separator: rgba(60, 60, 67, 0.05);
-      }
-
-      .dark {
-        /* Dark Mode - True Black OLED feel */
-        --bg-primary: #000000;
-        --bg-secondary: #1C1C1E;
-        --bg-tertiary: #2C2C2E;
-
-        --layer-1: rgba(30, 30, 32, 0.85);
-
-        --text-primary: #FFFFFF;
-        --text-secondary: #98989F;
-        --text-tertiary: #48484A;
-
-        --accent-blue: #0A84FF;
-        --accent-green: #30D158;
-        --accent-red: #FF453A;
-
-        --separator: rgba(255, 255, 255, 0.05);
-      }
-
       body {
-        background-color: var(--bg-primary);
-        color: var(--text-primary);
-        -webkit-tap-highlight-color: transparent;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        font-family: 'Inter', sans-serif;
+        background-color: #09090b;
+        color: #fafafa;
+        -webkit-font-smoothing: antialiased;
         overscroll-behavior-y: none;
-        height: 100dvh;
-        width: 100vw;
       }
-
-      #root {
-        height: 100%;
-        width: 100%;
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
       }
-
-      .glass {
-        background: var(--layer-1);
-        backdrop-filter: blur(25px);
-        -webkit-backdrop-filter: blur(25px);
-        border-top: 1px solid var(--separator);
+      ::-webkit-scrollbar-track {
+        background: #09090b; 
       }
-      
-      .no-scrollbar::-webkit-scrollbar { display: none; }
-      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      
-      .safe-pb { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
-      .safe-pt { padding-top: max(10px, env(safe-area-inset-top)); }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3f3f46; 
+      }
     </style>
 
 <link rel="stylesheet" href="/index.css">
@@ -128,14 +63,15 @@
     "react": "https://esm.sh/react@^19.2.3",
     "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
     "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "clsx": "https://esm.sh/clsx@^2.1.1",
     "peerjs": "https://esm.sh/peerjs@^1.5.5",
-    "qrcode.react": "https://esm.sh/qrcode.react@^4.2.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
-    "html5-qrcode": "https://esm.sh/html5-qrcode@2.3.8"
+    "tailwind-merge": "https://esm.sh/tailwind-merge@^3.4.0",
+    "react-qr-code": "https://esm.sh/react-qr-code@^2.0.18"
   }
 }
 </script>
-  <script type="module" crossorigin src="/airdrop/assets/index-rHsi-7tq.js"></script>
+  <script type="module" crossorigin src="/airdrop/assets/index-Du1bh1Dm.js"></script>
 </head>
   <body>
     <div id="root"></div>
